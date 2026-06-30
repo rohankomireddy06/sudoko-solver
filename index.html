@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sudoku Solver</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="greeting-overlay" class="overlay">
+    <div class="greeting-card">
+      <h2>Welcome to Sudoku Solver</h2>
+      <p>Tell us your name so we can greet you properly next time.</p>
+      <input type="text" id="name-input" placeholder="Your name" maxlength="20" />
+      <button id="name-submit">Let's Play</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="app-header">
+      <div class="title-block">
+        <span class="eyebrow">81 cells / 9 boxes / 1 grid</span>
+        <h1>Sudoku <span class="accent">Solver</span></h1>
+      </div>
+      <div class="greet-display" id="greet-display"></div>
+    </header>
+
+    <main class="board-section">
+      <div class="board-wrapper">
+        <div id="board" class="sudoku-board" role="grid" aria-label="Sudoku board"></div>
+        <div id="message" class="message" aria-live="polite"></div>
+      </div>
+
+      <aside class="controls">
+        <div class="mode-toggle">
+          <button id="mode-play" class="mode-btn active" data-mode="play">Play Mode</button>
+          <button id="mode-solve" class="mode-btn" data-mode="solve">Solve Mode</button>
+        </div>
+
+        <div class="control-group">
+          <label for="difficulty">Puzzle</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+            <option value="empty">Empty Grid (build your own)</option>
+          </select>
+          <button id="new-puzzle" class="primary-btn">New Puzzle</button>
+        </div>
+
+        <div class="control-group">
+          <button id="solve-btn" class="primary-btn">Solve Puzzle</button>
+          <button id="check-btn" class="secondary-btn">Check Progress</button>
+          <button id="clear-btn" class="secondary-btn">Clear Board</button>
+        </div>
+
+        <div class="control-group">
+          <h3>Number Pad</h3>
+          <div class="number-pad" id="number-pad">
+            <button class="num-btn" data-num="1">1</button>
+            <button class="num-btn" data-num="2">2</button>
+            <button class="num-btn" data-num="3">3</button>
+            <button class="num-btn" data-num="4">4</button>
+            <button class="num-btn" data-num="5">5</button>
+            <button class="num-btn" data-num="6">6</button>
+            <button class="num-btn" data-num="7">7</button>
+            <button class="num-btn" data-num="8">8</button>
+            <button class="num-btn" data-num="9">9</button>
+            <button class="num-btn erase" data-num="0">Erase</button>
+          </div>
+        </div>
+
+        <div class="control-group instructions">
+          <h3>How to use</h3>
+          <ul>
+            <li>Click a cell, then type a number (1-9) or use the number pad.</li>
+            <li>Arrow keys move between cells; Backspace/Delete erases.</li>
+            <li>Switch to <strong>Solve Mode</strong> to enter your own puzzle, then hit <strong>Solve Puzzle</strong>.</li>
+            <li>Invalid entries are highlighted red in real time.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with HTML, CSS &amp; vanilla JavaScript — recursive backtracking solver.</p>
+    </footer>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
